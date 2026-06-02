@@ -4,6 +4,7 @@ int red_led = 4;
 String state = "";
 unsigned long lastTime = 0;
 int interval = 1000;
+int moist_level = 0;
 
 void setup() {
   // put your setup code here, to run once:
@@ -14,42 +15,46 @@ void setup() {
 
 }
 
+
+//setting leds
+void setLEDs(int green,int yellow,int red)
+{
+  digitalWrite(green_led,green);
+  digitalWrite(red_led,red);
+  digitalWrite(yellow_led,yellow);
+}
+
+//determine states
+String getMoistureState(int moist_level)
+{
+  if (moist_level > 700) return "Dry";
+  else if (moist_level >= 400 && moist_level <= 700)
+  return "Moist";
+  else return "Wet";
+}
+
+//display - serial monitor
+void printDashboard(int moist_level, String state)
+{
+  Serial.print("Moisture: ");
+  Serial.print(moist_level);
+  Serial.print("|State: ");
+  Serial.println(state);
+}
+
+
 void loop() {
-  // put your main code here, to run repeatedly:
   unsigned long currentTime = millis();
   int moist_level = analogRead(A0);
   if (currentTime - lastTime >= interval)
   {
     lastTime = currentTime;
-    if (moist_level > 700)
-  {
-    digitalWrite(green_led,HIGH);
-    digitalWrite(yellow_led,LOW);
-    digitalWrite(red_led,LOW);
-    state = "Dry";
-    
-  }
-  else if ((moist_level >= 400) && (moist_level <= 700) )
-  {
-    digitalWrite(yellow_led,HIGH);
-    digitalWrite(green_led,LOW);
-    digitalWrite(red_led,LOW);
-    state = "Moist";
-    
-  }
-  
-  else if (moist_level < 400)
-  {
-    digitalWrite(red_led,HIGH);
-    digitalWrite(green_led,LOW);
-    digitalWrite(yellow_led,LOW);
-    state = "WET";
-    
-  }
 
-  Serial.print("Moisture: ");
-  Serial.println(moist_level);
-  Serial.print("State: ");
-  Serial.println(state);
-  } 
+    state = getMoistureState(moist_level);
+    if (state == "Dry") setLEDs(HIGH,LOW,LOW);
+    else if (state == "Moist") setLEDs(LOW,HIGH,LOW);
+    else setLEDs(LOW,LOW,HIGH);
+
+    printDashboard(moist_level, state);
+  }  
 }
