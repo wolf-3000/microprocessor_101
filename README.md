@@ -20,6 +20,8 @@ Connect an LED (with a 220 Ω resistor) to **PD2** and **GND**.
 ```
 PD2 (pin 2) ───[220 Ω]───►|─── GND
 ```
+## Picture
+<img width="1280" height="1280" alt="WhatsApp Image 2026-06-20 at 04 38 27" src="https://github.com/user-attachments/assets/67326ad3-22da-4552-a852-aba3992f72dd" />
 
 ---
 
@@ -36,8 +38,6 @@ PD2 (pin 2) ───[220 Ω]───►|─── GND
 In CTC mode, the timer counts up to `OCR1A`, resets to 0, and fires an interrupt. The ISR toggles the pin, giving a clean 50 % duty cycle.
 
 ---
-
-## Upload
 
 **Arduino IDE:** Open as a `.ino`, select **Arduino Uno**, upload.
 
