@@ -1,44 +1,38 @@
-# AVR Timer1 CTC Blink — 1 Hz Square Wave on PD2
+# AVR-Timer1-CTC-1Hz-Blink
 
-A minimal bare-metal AVR example that blinks an LED at **1 Hz** using **Timer1** in **CTC (Clear Timer on Compare)** mode with an interrupt. No `delay()` — the timer handles the timing in hardware.
+## Overview
 
-> Target: ATmega328P (Arduino Uno/Nano) @ 16 MHz
+This bare-metal AVR sketch generates a precise **1 Hz square wave** on `PD2` using **Timer1** in **CTC (Clear Timer on Compare)** mode with an interrupt-driven toggle. No `delay()` — the timer runs entirely in hardware, leaving the CPU free.
 
----
+- 16 MHz ATmega328P clock with a /256 prescaler
+- CTC mode with `OCR1A = 31249` → 2 Hz interrupt, 1 Hz pin toggle
+- 50 % duty cycle square wave on `PD2`
 
-## What it does
+## Hardware
 
-- Toggles **PD2** (Arduino digital pin **2**) at exactly **1 Hz** (500 ms on, 500 ms off).
-- The CPU is free to do other work in `loop()` — the blink is fully interrupt-driven.
+| Component | Notes |
+|-----------|-------|
+| Arduino Nano / Uno | ATmega328P @ 16 MHz |
+| LED | Any standard LED |
+| 220 Ω resistor | Current limiter for LED |
 
----
+## Pinout / Wiring
 
-## Wiring
+| Arduino Pin | Connected To | Purpose |
+|-------------|--------------|---------|
+| 2 (PD2) | LED anode → 220 Ω → GND | 1 Hz output |
 
-Connect an LED (with a 220 Ω resistor) to **PD2** and **GND**.
+## Build Photos
 
-```
-PD2 (pin 2) ───[220 Ω]───►|─── GND
-```
-## Picture
-<img width="1280" height="1280" alt="WhatsApp Image 2026-06-20 at 04 38 27" src="https://github.com/user-attachments/assets/67326ad3-22da-4552-a852-aba3992f72dd" />
-
----
+<img width="1280" height="1280" alt="picture_!" src="https://github.com/user-attachments/assets/b1880848-1113-4478-8b47-6297f8552ab9" />
 
 
-## How it works (brief)
+## How It Works
 
-| Setting | Value | Result |
-|---------|-------|--------|
-| Clock | 16 MHz | System crystal |
-| Prescaler | 256 | Timer clock = 62.5 kHz |
-| `OCR1A` | 31249 | Interrupt fires every 31 250 ticks = 2 Hz |
-| ISR action | Toggle PD2 | 2 Hz ÷ 2 = **1 Hz** square wave |
-
-In CTC mode, the timer counts up to `OCR1A`, resets to 0, and fires an interrupt. The ISR toggles the pin, giving a clean 50 % duty cycle.
-
----
-
-## License
-
-MIT
+- `DDRD |= (1 << PD2)` sets `PD2` as a digital output.
+- `TCCR1B |= (1 << WGM12)` puts Timer1 in **CTC mode** — the counter resets to 0 when it matches `OCR1A`.
+- `OCR1A = 31249` sets the compare value: `16 MHz / 256 / 31250 = 2 Hz` interrupt rate.
+- `TIMSK1 |= (1 << OCIE1A)` enables the **Timer1 Compare A interrupt**.
+- `TCCR1B |= (1 << CS12)` starts the timer with a **/256 prescaler**.
+- `sei()` enables global interrupts.
+- The `ISR(TIMER1_COMPA_vect)` toggles `PD2` on every compare match, producing a **1 Hz** blink (2 Hz interrupt ÷ 2 = 1 Hz toggle).
