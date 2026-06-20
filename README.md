@@ -39,10 +39,6 @@ In CTC mode, the timer counts up to `OCR1A`, resets to 0, and fires an interrupt
 
 ---
 
-**Arduino IDE:** Open as a `.ino`, select **Arduino Uno**, upload.
-
-
-
 ## License
 
 MIT
