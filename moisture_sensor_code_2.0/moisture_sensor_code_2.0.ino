@@ -1,13 +1,31 @@
+void setLEDs(int green, int yellow, int red);
+String getMoistureState(int level);
+void printDashboard(int level, String state);
+
+
 int green_led = 3;
 int yellow_led = 2;
 int red_led = 4;
 String state = "";
 unsigned long lastTime = 0;
 int interval = 1000;
-int moist_level = 0;
+
+const int numReadings = 10;
+int readings[numReadings];
+int readIndex = 0;
+int total = 0;
+
+
+int smoothRead(int pin)
+{
+  total -= readings[readIndex];
+  readings[readIndex] = analogRead(pin);
+  total += readings[readIndex];
+  readIndex = (readIndex + 1) % numReadings;
+  return total/numReadings;
+}
 
 void setup() {
-  // put your setup code here, to run once:
   pinMode(green_led,OUTPUT);
   pinMode(yellow_led,OUTPUT);
   pinMode(red_led,OUTPUT);
@@ -45,7 +63,7 @@ void printDashboard(int moist_level, String state)
 
 void loop() {
   unsigned long currentTime = millis();
-  int moist_level = analogRead(A0);
+  int moist_level = smoothRead(A0);
   if (currentTime - lastTime >= interval)
   {
     lastTime = currentTime;
