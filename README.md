@@ -17,5 +17,7 @@ Small embedded projects, organized by platform. Library-based projects live unde
 - [arduino/register_level/button-debounce-toggle-led](arduino/register_level/button-debounce-toggle-led) — Button debounce + LED toggle with internal pull-up
 - [arduino/register_level/timer1-ctc-blink-pd2](arduino/register_level/timer1-ctc-blink-pd2) — Timer1 CTC 1 Hz square wave on PD2
 - [arduino/register_level/adc-polling-driver](https://github.com/wolf-3000/microprocessor_101/blob/main/arduino/register_level/adc-polling-driver) — Polled ADC read on A1 with AVCC reference, hex output over UART
+- [arduino/register_level/ssd1306-oled-char-render](https://github.com/wolf-3000/microprocessor_101/blob/main/arduino/register_level/ssd1306-oled-char-render) — SSD1306 OLED character drawing from a PROGMEM font over bare-metal I2C
+- [arduino/register_level/mpu6050-whoami-i2c-read](https://github.com/wolf-3000/microprocessor_101/blob/main/arduino/register_level/mpu6050-whoami-i2c-read) — MPU-6050 WHO_AM_I register read with repeated START
 
 *(ESP32 / STM32 sections will be added here as that work starts.)*
