@@ -16,5 +16,6 @@ Small embedded projects, organized by platform. Library-based projects live unde
 - [arduino/register_level/L01-gpio-timers](arduino/register_level/L01-gpio-timers) — GPIO/timer phases: Timer2 blink, Timer1 CTC blink, INT0 debounce, 3-channel PWM
 - [arduino/register_level/button-debounce-toggle-led](arduino/register_level/button-debounce-toggle-led) — Button debounce + LED toggle with internal pull-up
 - [arduino/register_level/timer1-ctc-blink-pd2](arduino/register_level/timer1-ctc-blink-pd2) — Timer1 CTC 1 Hz square wave on PD2
+- [arduino/register_level/adc-polling-driver](https://github.com/wolf-3000/microprocessor_101/blob/main/arduino/register_level/adc-polling-driver) — Polled ADC read on A1 with AVCC reference, hex output over UART
 
 *(ESP32 / STM32 sections will be added here as that work starts.)*
