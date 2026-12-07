@@ -2,7 +2,7 @@
 
 ## Overview
 
-This bare-metal AVR sketch generates a precise **1 Hz square wave** on `PD2` using **Timer1** in **CTC (Clear Timer on Compare)** mode with an interrupt-driven toggle. No `delay()` — the timer runs entirely in hardware, leaving the CPU free.
+This Arduino sketch generates a precise **1 Hz square wave** on `PD2` using **Timer1** in **CTC (Clear Timer on Compare)** mode with an interrupt-driven toggle. No `delay()` — the timer runs entirely in hardware, leaving the CPU free. Timer1 and the pin are set up through the AVR registers directly; only the `setup()` / `loop()` structure comes from the Arduino core.
 
 - 16 MHz ATmega328P clock with a /256 prescaler
 - CTC mode with `OCR1A = 31249` → 2 Hz interrupt, 1 Hz pin toggle

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This bare-metal AVR sketch toggles an LED with a pushbutton using **software debounce** and **millis()** timing. The internal pull-up on the input pin means no external resistor is needed.
+This Arduino sketch toggles an LED with a pushbutton using **software debounce** and **millis()** timing. The pins are configured and read through the AVR registers directly (`DDRD`, `PORTD`, `PIND`) instead of `pinMode()` / `digitalRead()`, while `millis()` still comes from the Arduino core. The internal pull-up on the input pin means no external resistor is needed.
 
 - Press the button to toggle the LED on/off
 - **50 ms debounce** via `millis()` — samples the button at fixed intervals to ignore contact bounce

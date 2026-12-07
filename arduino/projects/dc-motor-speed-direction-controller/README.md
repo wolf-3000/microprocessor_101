@@ -44,5 +44,3 @@ This Arduino sketch drives a DC motor through an H-bridge (e.g. L298N), with:
 3. `updateMotorSpeed()` nudges `currentSpeed` toward `targetSpeed` by ±1 every 20 ms, producing a gradual ramp rather than an instant jump in PWM duty cycle.
 4. Button 1 sets direction "forward" (`IN1=HIGH, IN2=LOW`), button 2 sets "reverse" (`IN1=LOW, IN2=HIGH`).
 5. `printDashboard()` prints target speed, current speed, and ramp state to Serial every 500 ms.
-
-e]

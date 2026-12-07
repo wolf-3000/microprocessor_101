@@ -6,7 +6,7 @@ This project uses a potentiometer to control LED brightness using PWM on an Ardu
 - Analog input reading
 - PWM output control
 - Brightness scaling using map()
-- Output limiting using constrain()
+- Output limiting to 30–200 with an if/else clamp
 - Serial monitoring for debugging
 
 ## Components Used
